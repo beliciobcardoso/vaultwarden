@@ -4,6 +4,12 @@ extend-exclude = [
     "playwright/",
     "*.js", # Ignore all JavaScript files
     "!admin*.js", # Except our own JavaScript files
+    # NewChainSafe: internal files written in Portuguese
+    "docs/",
+    ".claude/",
+    ".env.example",
+    "AGENTS.md",
+    "CLAUDE.md",
 ]
 ignore-hidden = false
 

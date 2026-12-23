@@ -106,8 +106,8 @@ Three parallel trees under `migrations/{sqlite,mysql,postgresql}/`. Any schema c
 
 Estas regras são inegociáveis. Antes de qualquer ação, verifique se ela se enquadra:
 
-1. **Proibido commitar sem ordem explícita do usuário.** `git commit` (e qualquer variação: `--amend`, `commit -a`) só executa após o usuário mandar. Ficar com mudanças staged/unstaged é o estado padrão até ordem contrária.
-2. **Proibido criar Pull Requests sem ordem explícita do usuário.** `gh pr create` e equivalentes só rodam quando o usuário pedir. Push para branch remota também precisa de ordem — não presuma.
+1. **Commit autônomo, apenas em branch de tarefa.** Os agentes podem executar `git commit` sem pedir ordem, desde que os gates locais aplicáveis (fmt, clippy, testes, `typos`) tenham passado. Nunca commitar segredos.
+2. **Push, Pull Request e merge autônomos, limitados a `developer`.** Os agentes podem fazer push da branch de tarefa, abrir PR para `developer` no fork (`--repo beliciobcardoso/vaultwarden`), fazer o merge e apagar a branch depois de revisão (`qa`/`judge`) e gates aprovados. Continuam exigindo ordem explícita: qualquer alteração em `main`, `--force`, PR ou push no upstream, deploy, mudança de env/DNS e exclusão de dados ou volumes.
 3. **Toda nova tarefa começa em branch criada a partir de `developer`.** Nunca trabalhar direto em `developer` ou `main`. Nome de branch: `<tipo>/<id-do-prd>-<slug-curto>` (ex.: `feat/INF-02-docker-compose`, `fix/BUG-01-sso-redirect-loop`).
 4. **Toda tarefa começa a partir de um PRD.** Antes de escrever código:
    - Verificar se existe PRD para a tarefa em `docs/prds/` (arquivo por tarefa: `docs/prds/<ID>-<slug>.md`).
