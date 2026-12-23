@@ -1,0 +1,3 @@
+# Pendências
+
+## Impedimentos da sprint

@@ -33,6 +33,7 @@
 | INF-06 | Build local do fork (compose usa `docker/Dockerfile.debian`, não imagem oficial) | P0 | done |
 | INF-07 | HTTPS local via ngrok (temporário, desbloqueia SSO em PoC) | P0 | done |
 | INF-08 | Habilitar SMTP via MailDev (PoC local) | P1 | done |
+| INF-09 | Contrato do time `dev-team`, fluxo autônomo até `developer` e `typos` local | P1 | done |
 
 ---
 
